@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "scripts": {
     "build": "node lib/build.mjs",
+    "test": "node test/client-smoke.mjs",
     "prepublishOnly": "npm run build"
   },
   "type": "module",

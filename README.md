@@ -1,6 +1,10 @@
 # dsh-model-search
 
 <p align="center">
+  <a href="https://www.npmjs.com/package/dsh-model-search"><img alt="npm version" src="https://img.shields.io/npm/v/dsh-model-search?label=npm&color=blue"></a>
+  <a href="https://www.npmjs.com/package/dsh-model-search"><img alt="monthly downloads" src="https://img.shields.io/npm/dm/dsh-model-search?label=%E6%9C%88%E4%B8%8B%E8%BD%BD&color=brightgreen"></a>
+  <a href="https://github.com/HeathHe/dsh-model-search"><img alt="stars" src="https://img.shields.io/github/stars/HeathHe/dsh-model-search?style=social"></a>
+  <a href="https://github.com/HeathHe/dsh-model-search/blob/main/LICENSE"><img alt="license" src="https://img.shields.io/github/license/HeathHe/dsh-model-search?color=orange"></a>
   <img alt="platform" src="https://img.shields.io/badge/platform-DeepSeek%20Harness%20Web-8A2BE2">
 </p>
 
@@ -15,11 +19,15 @@ Adds a search box to the [DeepSeek Harness](https://github.com/deepseek-ai/deeps
 ### 安装 / Install
 
 ```sh
-# 源码开发：直接链接本地目录
-dsh plugin --profile web add link:/Users/heathhe/Desktop/HeathHe/myself/dsh-extensions/dsh-model-search
-# 或发布到 npm 后
 dsh plugin --profile web add dsh-model-search
-# 然后重启 dsh web
+```
+
+装完重启 `dsh web`，输入框右侧的模型座位打开后顶部即出现搜索框。/ Restart `dsh web` afterwards; the search box appears at the top of the model panel.
+
+安装指定版本 / Install a specific version:
+
+```sh
+dsh plugin --profile web add dsh-model-search@0.1.0
 ```
 
 ### 升级 / Upgrade
@@ -27,6 +35,12 @@ dsh plugin --profile web add dsh-model-search
 ```sh
 dsh plugin --profile web add dsh-model-search@<新版本>
 # 然后重启 dsh web
+```
+
+### 源码开发 / Development
+
+```sh
+dsh plugin --profile web add link:/绝对路径/到/dsh-model-search
 ```
 
 ### 重新构建 / Rebuild
