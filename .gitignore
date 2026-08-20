@@ -15,3 +15,6 @@ npm-debug.log*
 
 # runtime worktree workspaces (plugin default: <project>/.dsh/workspaces/)
 .dsh/
+
+# generated build artifact (lib/client.js is produced by lib/build.mjs)
+lib/client.js

@@ -27,7 +27,7 @@ dsh plugin --profile web add dsh-model-search
 安装指定版本 / Install a specific version:
 
 ```sh
-dsh plugin --profile web add dsh-model-search@0.1.0
+dsh plugin --profile web add dsh-model-search@latest
 ```
 
 ### 升级 / Upgrade
@@ -61,7 +61,15 @@ npm run build   # 即 node lib/build.mjs
 - **分组收起** — 没有命中的 provider 分组自动隐藏
 - **空结果区分** — 无匹配显示「没有匹配的模型」，真正无模型时才显示「没有可用的模型」
 - **键盘导航** — 搜索框内 ↑↓ 直接跳到过滤结果首/末项；选择后自动清空搜索词
-- **零侵入** — 推理等级选择、当前项勾选、加载/错误状态、toast 全部沿用官方实现
+- **交互保留** — 推理等级选择、当前项勾选、加载/错误状态、toast 全部沿用官方实现
+
+> ⚠️ **重要说明**：本插件通过 `cordis.patch.yml` **替换**官方模型选择组件（`@deepseek-ai/dsh-client-ui-model-selection`），而非叠加增强。DeepSeek Harness 升级后若官方组件发生变化，可能导致本插件失效——届时需重新构建（`npm run build`）并更新插件。
+
+### 已知局限 / Known Limitations
+
+- **依赖上游版本**：`lib/client.js` 从 `@deepseek-ai/dsh-client-ui-model-selection` 的特定版本打补丁生成。上游升级后，构建脚本的锚点可能漂移，需人工适配。
+- **键盘覆盖**：搜索框内的 `↑`/`↓` 跳转到过滤结果首/末项，可能覆盖官方原有的某些键盘行为。
+- **空格分词**：模型名或 provider 名中若含空格，以空格分词搜索时可能产生意外匹配。
 
 ---
 

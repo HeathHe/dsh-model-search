@@ -7,10 +7,10 @@ import { createRequire } from "node:module"
 import { readFileSync } from "node:fs"
 import { fileURLToPath } from "node:url"
 import { dirname, join } from "node:path"
-import { homedir } from "node:os"
 
-const profileRequire = createRequire(join(homedir(), ".dsh", "profiles", "web", "package.json"))
-const React = profileRequire("react")
+// Load React from local devDependencies (portable — works in CI / fresh checkout)
+const localRequire = createRequire(join(dirname(fileURLToPath(import.meta.url)), "..", "package.json"))
+const React = localRequire("react")
 
 let factory
 const fakeWindow = {
