@@ -1,0 +1,9 @@
+# Replace the official model-selection row with a fork that adds a search box
+# to the composer model seat, keeping every official interaction (provider
+# grouping, reasoning-effort picker, keyboard navigation, error states).
+- id: ui-model-selection
+  name: '@deepseek-ai/dsh-client-ui-model-selection'
+  disabled: true
+- insert:
+    - id: ui-model-selection-search
+      name: 'dsh-model-search'
