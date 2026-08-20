@@ -1,7 +1,7 @@
 {
   "name": "dsh-model-search",
   "description": "Adds a search box to the DSH Web GUI model switcher (the composer model seat), filtering the provider-grouped model list by model name / id / provider while preserving the official selection behavior and reasoning-effort picker.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "Heath <2380896664@qq.com>",
   "license": "MIT",
   "repository": {
